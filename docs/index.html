@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RustRTS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#07090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="A real-time strategy game in the browser: build a base, dig trenches, hold the line.">
+<meta property="og:title" content="RustRTS">
+<meta property="og:description" content="Build a base, dig trenches, hold the line. Plays in the browser, on phones and on Windows.">
+<meta property="og:image" content="cover.jpg">
+<style>
+@font-face { font-family: Cantarell; src: url(Cantarell-Regular.ttf); }
+html, body { margin: 0; height: 100%; background: #07090c; overflow: hidden; overscroll-behavior: none; }
+body { font-family: Cantarell, system-ui, sans-serif; color: #d2d9e0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#game { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; outline: none; touch-action: none; }
+.cover { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 max(8vw, env(safe-area-inset-left)); background: #07090c; }
+#loading { transition: opacity .5s; }
+#loading.gone { opacity: 0; pointer-events: none; }
+h1 { margin: 0; font-size: clamp(40px, 9vh, 96px); letter-spacing: .04em; line-height: 1; }
+h1 b { color: #f5a83a; }
+.rule { width: 48px; height: 3px; background: #f5a83a; margin: 0 0 18px; }
+#loading { background: linear-gradient(90deg, rgba(7,9,12,.97) 0, rgba(7,9,12,.86) 45%, rgba(7,9,12,.35) 100%), #07090c url(cover.jpg) center/cover; }
+#hint { margin: 26px 0 0; font-size: 14px; color: #9aa5b0; max-width: 460px; line-height: 1.45; min-height: 1.4em; }
+#install { display: none; align-self: flex-start; margin-top: 16px; font: inherit; font-size: 15px; color: #e7edf2; background: linear-gradient(#4d565d, #2e353a); border: 1px solid #14181b; border-top-color: #7b868e; border-radius: 6px; padding: 12px 20px; cursor: pointer; }
+#install:active { background: linear-gradient(#2e353a, #3a4248); }
+#what { margin: 22px 0 12px; font-size: 16px; color: #9aa5b0; min-height: 1.4em; }
+#track { position: relative; width: min(420px, 80vw); height: 14px; background: #0c1013; border: 2px solid #2b3238; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+#bar { height: 100%; width: 0; background: repeating-linear-gradient(-55deg, #f5a83a 0 12px, #15181a 12px 24px); }
+#box { display: none; background: rgba(7, 9, 12, .94); }
+#box p { max-width: 640px; white-space: pre-wrap; line-height: 1.5; font-size: 16px; user-select: text; -webkit-user-select: text; }
+#box button { align-self: flex-start; font: inherit; font-size: 16px; color: #0b0d10; background: #f5a83a; border: 0; padding: 12px 26px; cursor: pointer; }
+#box button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#turn { display: none; text-align: center; align-items: center; background: #07090c; }
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 700px) { #turn { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="RustRTS, a real-time strategy game"></canvas>
+<div id="loading" class="cover" role="status">
+  <div class="rule"></div>
+  <h1>RUST <b>RTS</b></h1>
+  <div id="what">Loading the game</div>
+  <div id="track"><div id="bar"></div></div>
+  <p id="hint"></p>
+  <button id="install">Install as an app</button>
+</div>
+<div id="turn" class="cover"><h1 style="font-size:26px">TURN YOUR PHONE</h1><p>The battlefield needs the long side.</p></div>
+<div id="box" class="cover" role="alertdialog"><div class="rule"></div><p id="text"></p><button id="ok">Close</button></div>
+<script>
+// The game calls these (src/web.rs).
+const at = id => document.getElementById(id);
+let context = null;
+window.page = {
+  ready() { at('loading').classList.add('gone'); at('game').focus(); },
+  tell(text) { at('text').textContent = text; at('ok').textContent = 'Close'; at('ok').onclick = () => { at('box').style.display = 'none'; at('game').focus(); }; at('box').style.display = 'flex'; },
+  failed(text) { this.tell(text); at('ok').textContent = 'Start again'; at('ok').onclick = () => location.reload(); },
+  sound(c) { context = c; },
+  // Things that helpers made, until the game asks for them.
+  made: new Map(),
+  fetch(n) { const bytes = this.made.get(n); this.made.delete(n); return bytes; },
+};
+// Browsers allow sound only after a click, a touch or a key.
+for (const e of ['pointerup', 'touchend', 'keydown', 'click'])
+  addEventListener(e, () => { if (context && context.state !== 'running') context.resume(); }, { capture: true, passive: true });
+addEventListener('contextmenu', e => { if (!at('box').contains(e.target)) e.preventDefault(); });
+// Phones: the whole screen and the long side, from the first touch on. Then what it can do as an app.
+const phone = matchMedia('(pointer: coarse)').matches, app = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+if (phone && !app && document.documentElement.requestFullscreen)
+  addEventListener('pointerup', () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {}), { once: true });
+if (phone) at('hint').textContent = /iPhone|iPad/.test(navigator.userAgent) && !app
+  ? 'For the whole screen: tap Share, then "Add to Home Screen", and start it from there.'
+  : 'One finger moves the view. Hold, then draw: a box around your men. Two fingers: closer, further, turn.';
+else at('hint').textContent = 'You only need the mouse: every order has a button on the screen.';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); at('install').style.display = 'block'; at('install').onclick = () => { e.prompt(); at('install').style.display = 'none'; }; });
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+for (const e of ['gesturestart', 'gesturechange', 'dblclick']) addEventListener(e, x => x.preventDefault(), { passive: false });
+</script>
+<script type="module">
+import init, { make, needed, play_now, trial, voices, wanted } from './b/acbbad3cd8/rustrts.js';
+page.trial = trial;
+
+const what = document.getElementById('what'), bar = document.getElementById('bar');
+const show = (text, part) => { what.textContent = text; bar.style.width = `${Math.min(part, 1) * 100}%`; };
+
+// Helpers make models, pictures and sounds on the other cores of the processor.
+// Resolves when everything is there that the game needs to start; sounds go on arriving after that.
+function build(module) {
+  const first = needed(), all = wanted();
+  let next = 0, have = 0, busy = 0;
+  return new Promise(ready => {
+    const got = (n, bytes) => {
+      page.made.set(n, bytes);
+      if (n < first) show('Building the battlefield', ++have / first);
+      if (have === first) ready();
+    };
+    // Without helpers (some pages forbid them) this page does everything itself, with a breath in between.
+    const alone = () => {
+      if (busy || next >= all) return;
+      const n = next++;
+      got(n, make(n));
+      setTimeout(alone, 0);
+    };
+    const count = Math.max(1, Math.min((navigator.hardwareConcurrency || 4) - 1, 7));
+    for (let i = 0; i < count; i++) {
+      let worker, job = -1;
+      const stop = () => {
+        worker?.terminate();
+        busy--;
+        // What it was working on is made here.
+        if (job >= 0) got(job, make(job));
+        job = -1;
+        if (!busy) alone();
+      };
+      busy++;
+      try { worker = new Worker('./b/acbbad3cd8/helper.js', { type: 'module' }); } catch { stop(); continue; }
+      worker.onerror = e => { console.warn('a helper stopped', e.message); stop(); };
+      worker.onmessage = ({ data }) => {
+        if (data.bytes) { job = -1; got(data.n, data.bytes); }
+        // What is left can wait: most of the processor is for the game now.
+        if (next >= all || (next >= first && i > 1 && i >= count / 2)) return stop();
+        job = next++;
+        worker.postMessage({ n: job });
+      };
+      worker.postMessage({ module });
+    }
+  });
+}
+
+async function load() {
+  if (!isSecureContext) throw 'The browser only draws 3D pages with a secure address (https). This address is not secure.';
+  if (!navigator.gpu || !await navigator.gpu.requestAdapter())
+    throw 'This browser cannot draw the game yet: it needs WebGPU.\n\nWorks with: Chrome or Edge on a PC, Chrome on Android 12 or later, Safari on iPhone and iPad with iOS 26 or later.';
+  const answer = await fetch('./b/acbbad3cd8/rustrts_bg.wasm');
+  if (!answer.ok) throw `The game could not be loaded (${answer.status}).`;
+  const all = +answer.headers.get('content-length') || 4e6, parts = [];
+  let have = 0;
+  for (const reader = answer.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    have += value.length;
+    show('Loading the game', have / all);
+  }
+  const module = await WebAssembly.compile(await new Blob(parts).arrayBuffer());
+  await init({ module_or_path: module });
+  await build(module);
+  show('Entering the battlefield', 1);
+  // One picture for the page before the last work begins.
+  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  // What people say comes while one plays already.
+  fetch('./b/acbbad3cd8/voices.bin').then(a => a.ok ? a.arrayBuffer() : Promise.reject(a.status)).then(b => voices(new Uint8Array(b))).catch(e => console.warn('no voices', e));
+  play_now();
+}
+load().catch(e => { console.error(e); if (!String(e).includes('unreachable') && !String(e).includes('control flow')) page.failed(String(e.message || e)); });
+</script>
+</body>
+</html>
