@@ -1,6 +1,6 @@
 # RustRTS
 
-A real-time strategy game: build a base, dig trenches, and hold the line. Every order has a button, so you only need the mouse, or your fingers.
+A real-time strategy game: build a base, dig trenches, and hold the line. Six armies, up to six players, 16 maps. Every order has a button, so you only need the mouse, or your fingers.
 
 ### [▶ Play now in the browser or on your phone](https://ibrahimdamati12.github.io/RustRTS-play/)
 
@@ -13,9 +13,9 @@ A real-time strategy game: build a base, dig trenches, and hold the line. Every 
 | | Browser and phone | Windows |
 |---|---|---|
 | Install | nothing | unpack the zip, start `RustRTS.exe` |
-| Against the computer | yes | yes |
+| Against the computer, up to five of them | yes | yes |
 | Practice | yes | yes |
-| Against a friend | not yet | yes, in the same Wi-Fi |
+| With friends, up to six players | not yet | yes, in the same Wi-Fi |
 | Picture | a little simpler | best |
 
 **Browser:** Chrome or Edge on a PC.
@@ -28,17 +28,34 @@ A real-time strategy game: build a base, dig trenches, and hold the line. Every 
 1. **PRACTICE** in the menu: two squads and a tank against attacks that get stronger.
 2. Click **SCREEN** (or press Q): everybody you see is selected. Twice: your whole army.
 3. Click **HOLD**, then the place you want to defend. Keep the button pressed and draw towards the enemy.
-4. Then **SKIRMISH**: build a base and destroy the other one.
+4. Then **SKIRMISH**: build a base and destroy the enemy. Click an empty place to add a computer, as a friend or as an enemy.
 
 On a phone: one finger moves the view, tap to select and to send, rest your finger and then draw a box, two fingers to zoom and turn.
 
-## Play against a friend (Windows)
+## Six armies
 
-Both need the same version and the same Wi-Fi or router.
+| Army | What only this army has |
+|---|---|
+| United States | the best jets and gunships, planes are ready again much sooner, satellite scans twice as often |
+| China | soldiers are trained two at a time, builds a third faster, rocket salvos on whole areas |
+| Russia | plates that stop the first two rockets, a fire launcher against trenches, a jammer that brings drones down |
+| Europe | soldiers start with experience, vehicles repair themselves, a fast howitzer on wheels |
+| Turkiye | armed drones with guided missiles, cheap drones two at a time, guided rocket artillery |
+| Free Militia | everything costs a third less, mines and marksmen, money for every vehicle it destroys |
 
-1. One of you clicks **MULTIPLAYER**, **HOST A MATCH**, and reads out the address on the screen.
-2. The other one clicks **MULTIPLAYER**, types the address, **JOIN**, **I AM READY**.
-3. The host clicks **START MATCH**. If Windows asks, allow private networks.
+![The six armies](pictures/armies.jpg)
+
+## Play with friends (Windows)
+
+Two to six players. Everybody needs the same version and the same Wi-Fi or router.
+
+1. One of you clicks **MULTIPLAYER**, **HOST A MATCH**, picks a map, and reads out the address on the screen.
+2. The others click **MULTIPLAYER**, type the address, **JOIN**, choose an army and a team, **I AM READY**.
+3. The host can fill empty places with computers, and clicks **START MATCH**. If Windows asks, allow private networks.
+
+If somebody leaves, a computer takes over their army and the match goes on.
+
+![Six places, six armies](pictures/lobby.jpg)
 
 ![The buttons](pictures/buttons.jpg)
 

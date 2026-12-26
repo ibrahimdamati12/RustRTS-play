@@ -83,7 +83,7 @@ if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.reg
 for (const e of ['gesturestart', 'gesturechange', 'dblclick']) addEventListener(e, x => x.preventDefault(), { passive: false });
 </script>
 <script type="module">
-import init, { make, needed, play_now, trial, voices, wanted } from './b/acbbad3cd8/rustrts.js';
+import init, { make, needed, play_now, trial, voices, wanted } from './b/0c86b4590e/rustrts.js';
 page.trial = trial;
 
 const what = document.getElementById('what'), bar = document.getElementById('bar');
@@ -119,7 +119,7 @@ function build(module) {
         if (!busy) alone();
       };
       busy++;
-      try { worker = new Worker('./b/acbbad3cd8/helper.js', { type: 'module' }); } catch { stop(); continue; }
+      try { worker = new Worker('./b/0c86b4590e/helper.js', { type: 'module' }); } catch { stop(); continue; }
       worker.onerror = e => { console.warn('a helper stopped', e.message); stop(); };
       worker.onmessage = ({ data }) => {
         if (data.bytes) { job = -1; got(data.n, data.bytes); }
@@ -137,7 +137,7 @@ async function load() {
   if (!isSecureContext) throw 'The browser only draws 3D pages with a secure address (https). This address is not secure.';
   if (!navigator.gpu || !await navigator.gpu.requestAdapter())
     throw 'This browser cannot draw the game yet: it needs WebGPU.\n\nWorks with: Chrome or Edge on a PC, Chrome on Android 12 or later, Safari on iPhone and iPad with iOS 26 or later.';
-  const answer = await fetch('./b/acbbad3cd8/rustrts_bg.wasm');
+  const answer = await fetch('./b/0c86b4590e/rustrts_bg.wasm');
   if (!answer.ok) throw `The game could not be loaded (${answer.status}).`;
   const all = +answer.headers.get('content-length') || 4e6, parts = [];
   let have = 0;
@@ -155,7 +155,7 @@ async function load() {
   // One picture for the page before the last work begins.
   await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
   // What people say comes while one plays already.
-  fetch('./b/acbbad3cd8/voices.bin').then(a => a.ok ? a.arrayBuffer() : Promise.reject(a.status)).then(b => voices(new Uint8Array(b))).catch(e => console.warn('no voices', e));
+  fetch('./b/0c86b4590e/voices.bin').then(a => a.ok ? a.arrayBuffer() : Promise.reject(a.status)).then(b => voices(new Uint8Array(b))).catch(e => console.warn('no voices', e));
   play_now();
 }
 load().catch(e => { console.error(e); if (!String(e).includes('unreachable') && !String(e).includes('control flow')) page.failed(String(e.message || e)); });
