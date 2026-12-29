@@ -10,5 +10,6 @@ New since 0.17:
 - **Building is easier:** it glides to the nearest place that fits. What you do not see is dark again
 - **Fairer:** nobody has an advantage any more because of the side of the map
 - **The new look** is a preview: switch it on in the settings
+- **New battle screen for small phones** is a preview, too: [open it here](https://ibrahimdamati12.github.io/RustRTS-play/?design=new&phone=new), or switch it on in the settings (Battle screen)
 
 To play together in the same Wi-Fi, everybody needs version 0.20.1. Older versions cannot join.
