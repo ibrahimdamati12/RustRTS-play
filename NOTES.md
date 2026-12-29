@@ -1,10 +1,11 @@
-**[Play in the browser or on your phone](https://ibrahimdamati12.github.io/RustRTS-play/)** · or download `RustRTS-0.17.0.zip` below for Windows: unpack it and start `RustRTS.exe`.
+**[Play in the browser or on your phone](https://ibrahimdamati12.github.io/RustRTS-play/)** · or download `RustRTS-0.20.0.zip` below for Windows: unpack it and start `RustRTS.exe`.
 
-- **Up to six players** in the same Wi-Fi (Windows), and computers as friends or as enemies
-- **Six armies:** United States, China, Russia, Europe, Turkiye, Free Militia, each with something only it has
-- **Bigger maps:** 16 in all, for two, four or six players, three of them random
-- **If a building fits, you can build it:** the builder clears and flattens the ground, and a message says why a place does not work
-- If somebody leaves a match, a computer takes over their army
-- An army limit keeps big battles fast on small computers
+- **New map FROZEN RIVER, a battle of one day:** ice, thaw, flood and night. Hold pumps, the bridge, radio towers and village halls; at dawn the side with more places wins
+- **A computer that thinks:** the same money as you on every level. It scouts, goes around strong places, hunts trucks, and gives up when it is over. Four levels, five generals
+- **REPORT:** what your side has seen; after the match also what the computer decided
+- **RETREAT** (Y): your men run home and get better
+- **Building is easier:** it glides to the nearest place that fits. What you do not see is dark again
+- **Fairer:** nobody has an advantage any more because of the side of the map
+- **The new look** is a preview: switch it on in the settings
 
-To play together, everybody needs version 0.17. Version 0.16 cannot join.
+To play together in the same Wi-Fi, everybody needs version 0.20. Version 0.17 cannot join.

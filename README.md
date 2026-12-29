@@ -1,6 +1,6 @@
 # RustRTS
 
-A real-time strategy game: build a base, dig trenches, and hold the line. Six armies, up to six players, 16 maps. Every order has a button, so you only need the mouse, or your fingers.
+A real-time strategy game: build a base, dig trenches, and hold the line. Six armies, up to six players, 17 maps, and a computer that thinks: it has the same money as you. Every order has a button, so you only need the mouse, or your fingers.
 
 ### [▶ Play now in the browser or on your phone](https://ibrahimdamati12.github.io/RustRTS-play/)
 
@@ -31,6 +31,14 @@ A real-time strategy game: build a base, dig trenches, and hold the line. Six ar
 4. Then **SKIRMISH**: build a base and destroy the enemy. Click an empty place to add a computer, as a friend or as an enemy.
 
 On a phone: one finger moves the view, tap to select and to send, rest your finger and then draw a box, two fingers to zoom and turn.
+
+## New: one day on the frozen river
+
+Choose the map **FROZEN RIVER**. In the morning the ice carries tanks, at noon it breaks, in the evening only the bridge is left.
+Hold pumps, the bridge, radio towers and village halls: each one gives you something. At dawn, after 15 minutes, the side with more places wins.
+Start against **EASY**: on this map even NORMAL is hard. Losing a fight? **RETREAT** (Y) brings your men home.
+
+The new look is a preview: switch it on in the **SETTINGS**.
 
 ## Six armies
 
