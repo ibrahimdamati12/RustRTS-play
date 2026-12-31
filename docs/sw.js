@@ -1,7 +1,7 @@
 // Keeps the game on the device: it starts faster the second time, and also without the internet.
 // Every build has its own folder (b/...), so new and old files never mix.
-const NAME = 'rustrts-98ba0e3837', BUILD = '/b/98ba0e3837/';
-const FILES = ['./', 'manifest.json', 'icon.png', 'icon-192.png', 'icon-512.png', 'cover.jpg', 'Cantarell-Regular.ttf', ...['rustrts.js', 'rustrts_bg.wasm', 'helper.js', 'voices.bin'].map(f => './b/98ba0e3837/' + f)];
+const NAME = 'rustrts-abee4aaf65', BUILD = '/b/abee4aaf65/';
+const FILES = ['./', 'manifest.json', 'icon.png', 'icon-192.png', 'icon-512.png', 'cover.jpg', 'Cantarell-Regular.ttf', ...['rustrts.js', 'rustrts_bg.wasm', 'helper.js', 'voices.bin'].map(f => './b/abee4aaf65/' + f)];
 
 oninstall = e => { skipWaiting(); e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES))); };
 onactivate = e => e.waitUntil(caches.keys().then(all => Promise.all(all.filter(n => n.startsWith('rustrts-') && n !== NAME).map(n => caches.delete(n)))).then(() => clients.claim()));

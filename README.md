@@ -38,7 +38,9 @@ Choose the map **FROZEN RIVER**. In the morning the ice carries tanks, at noon i
 Hold pumps, the bridge, radio towers and village halls: each one gives you something. At dawn, after 15 minutes, the side with more places wins.
 Start against **EASY**: on this map even NORMAL is hard. Losing a fight? **RETREAT** (Y) brings your men home.
 
-The new look is a preview: switch it on in the **SETTINGS**.
+The new look is a preview: switch on **New visuals** in the **SETTINGS**, or [open it in the browser](https://ibrahimdamati12.github.io/RustRTS-play/?design=new). It has its own battle screen, new models, smoke, grass, and light in the air.
+
+![The new battle screen](pictures/new-screen.jpg)
 
 ## Six armies
 
